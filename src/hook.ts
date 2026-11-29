@@ -46,13 +46,14 @@ export function useAction<T extends AsyncFunc, E = Error>(
   action: T,
   options: UseActionOptions<T, E> = {}
 ): Action<T, E> {
+  const { initialResult, ignoreErrors, onError } = options;
   const state = useStore(ActionStore, (s) => s.getAction(actionKey));
 
   React.useEffect(() => {
-    if (options.initialResult !== undefined) {
-      ActionStore.getState().setActionResult(actionKey, options.initialResult);
+    if (initialResult !== undefined) {
+      ActionStore.getState().setActionResult(actionKey, initialResult);
     }
-  }, [actionKey, options.initialResult]);
+  }, [actionKey, initialResult]);
 
   const dispatch = React.useCallback(
     async (...args: Parameters<T>) => {
@@ -62,7 +63,7 @@ export function useAction<T extends AsyncFunc, E = Error>(
         result: undefined,
       });
 
-      if (options.ignoreErrors) {
+      if (ignoreErrors) {
         const data = await tryIgnore(() => action(...args));
         ActionStore.getState().setAction(actionKey, {
           isLoading: false,
@@ -83,7 +84,7 @@ export function useAction<T extends AsyncFunc, E = Error>(
           error: result.error,
           result: undefined,
         });
-        options.onError && options.onError(result.error as unknown as E);
+        onError?.(result.error as unknown as E);
       } else {
         ActionStore.getState().setAction(actionKey, {
           isLoading: false,
@@ -94,7 +95,7 @@ export function useAction<T extends AsyncFunc, E = Error>(
 
       return result;
     },
-    [actionKey, action, options.ignoreErrors, options.onError]
+    [actionKey, action, ignoreErrors, onError]
   );
 
   const reset = React.useCallback(() => {
