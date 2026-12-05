@@ -25,8 +25,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.16.0)
       '@shahrad/eslint-config':
-        specifier: ^1.1.0
-        version: 1.1.0(eslint@10.16.0)(typescript@6.0.3)
+        specifier: ^2.0.0
+        version: 2.0.0(eslint@10.16.0)(typescript@6.0.3)
       '@shahrad/prettier-config':
         specifier: ^2.0.1
         version: 2.0.1(@trivago/prettier-plugin-sort-imports@6.0.3(prettier@3.10.1))(prettier-plugin-packagejson@2.5.8(prettier@3.10.1))(prettier-plugin-sh@0.14.0(prettier@3.10.1))(prettier@3.10.1)
@@ -707,12 +707,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@shahrad/eslint-config@1.1.0':
-    resolution: {integrity: sha512-6vUFWX4nulHhK8MaMUafb/AOGWIZqvGircIaLPg6o2m5NmOsgJ655s84pcsvpNBaA5fL6hSJsaNwu9acWBz9Ig==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+  '@shahrad/eslint-config@2.0.0':
+    resolution: {integrity: sha512-Xj0AOd2cacFUUkMDDgxOD0iDQ4VDcB56aZS/zuyCvqlzmTZK1aCXdnykea0O+aBfw1ZzW1KB7p6v7J4bWiAIEg==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
-      eslint: ^9.0.0 || ^10.0.0
-      typescript: '>=5.0.0'
+      eslint: ^10.0.0
+      typescript: '>=5.3.0 <7'
 
   '@shahrad/prettier-config@2.0.1':
     resolution: {integrity: sha512-FtpKgAqhVWns7GQhp9UK7AAqq9RXHPVLI524FOx/tAuOPwBe3RgggnxR/n2pmXZ9LkI+AOXCffDx6YYyw14DvQ==}
@@ -3098,10 +3098,9 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.69.0':
     optional: true
 
-  '@shahrad/eslint-config@1.1.0(eslint@10.16.0)(typescript@6.0.3)':
+  '@shahrad/eslint-config@2.0.0(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.16.0)
-      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       eslint: 10.16.0
       typescript: 6.0.3
       typescript-eslint: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
